@@ -325,6 +325,23 @@ nav a[aria-current="page"]{color:var(--accent);font-weight:700;box-shadow:inset 
 .q-tel{background:#2B2621;color:#fff}
 .q-kakao{background:#FEE500;color:#3A1D1D}
 @media (max-width:899px){.qdock{right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}.qdock{gap:8px}.qbtn{width:43px;height:43px}.qbtn svg{width:18px;height:18px}.qbtn span{font-size:9px}}
+/* 예약 문의 · 오시는 길: 한 줄(세로) 정리 */
+.reserve .wrap.rsv{display:block;max-width:780px}
+.rsv .contact-icons{margin-top:34px}
+.rsv-way{margin-top:72px;padding-top:60px;border-top:1px solid var(--blush2);display:flex;flex-direction:column;gap:18px}
+.rsv-way>.eyebrow{justify-content:center}
+.rsv-way>.eyebrow::after{content:"";width:28px;height:1px;background:var(--accent)}
+.rsv-h{margin:0 0 10px;text-align:center;font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:clamp(22px,3.4vw,30px)}
+.rsv .store figcaption{justify-content:center}
+.rsv-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.ri{padding:24px 26px;min-width:0}
+.ri+.ri{border-left:1px solid var(--line)}
+.ri-l{display:block;font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin-bottom:8px}
+.ri p{margin:0;color:var(--ink);font-size:15px;line-height:1.75;word-break:keep-all}
+.ri-hours .pc-t>br:first-child,.ri-hours .mo-t>br:first-child,.ri-hours [data-k=hours]>br:first-child{display:none!important}
+.rsv-way>.btn{align-self:center;min-width:240px;margin-top:6px}
+footer{text-align:center;line-height:1.8;padding-top:36px}
+@media (max-width:640px){.rsv-way{margin-top:56px;padding-top:48px}.rsv-info{grid-template-columns:minmax(0,1fr)}.ri{padding:20px 22px}.ri+.ri{border-left:0;border-top:1px solid var(--line)}.rsv-way>.btn{align-self:stretch}}
 .lead-rule{width:48px;height:0;border:0;border-top:1px solid var(--gold);margin:22px auto}
 /* 메인 와이드 커버 (화면 가로 전체) */
 section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(100svh - 61px);min-height:420px;max-height:920px;overflow:hidden;background:var(--blush)}
@@ -558,26 +575,29 @@ section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(
   </div>
 </div></section>
 
-<section id="reserve" data-page="reserve" class="reserve"><div class="wrap">
-  <div class="col">
-    <h2 style="margin:0">예약 문의</h2>
-    <p style="margin:0;color:var(--sub)">원하시는 날짜와 인원을 알려주시면 가능 여부를 바로 안내해 드립니다.</p>
-    <div class="contact-icons">
+<section id="reserve" data-page="reserve" class="reserve"><div class="wrap rsv">
+  <p class="eyebrow">RESERVATION</p>
+  <h2>예약 문의</h2>
+  <p class="lead">원하시는 날짜와 인원을 알려주시면 가능 여부를 바로 안내해 드립니다.</p>
+  <div class="contact-icons">
       <a class="cicon" data-href="tel" href="tel:01049990083" aria-label="전화 걸기"><span class="ci ci-tel"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"></path></svg></span><span class="cl">전화번호</span><span class="sr" data-k="phone">010-4999-0083</span></a>
       <a class="cicon" data-href="kakao" href="https://open.kakao.com/o/sKCj7DZi" aria-label="카카오톡 채널로 문의" target="_blank" rel="noopener"><span class="ci ci-kakao"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.4 0 .8.1 1.2.1 5 0 9-3.1 9-7S17 4 12 4z"></path></svg></span><span class="cl">카카오톡 채널</span></a>
       <a class="cicon" data-href="naver" href="https://pcmap.place.naver.com/restaurant/2079807577/booking?bk_query=%EB%94%94%EC%95%84%EB%82%98&amp;entry=pll&amp;fromNxList=true&amp;from=map&amp;fromPanelNum=2&amp;timestamp=202612021237&amp;locale=ko&amp;svcName=map_pcv5&amp;searchText=%EB%94%94%EC%95%84%EB%82%98" aria-label="네이버 예약으로 이동" target="_blank" rel="noopener"><span class="ci ci-naver"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M8 3v4M16 3v4M4 10h16M9 14.5l2 2 4-4"></path></svg></span><span class="cl">네이버 예약</span></a>
       <a class="cicon" data-href="map" href="https://map.naver.com/p/directions/-/14163866.857136857,4516856.394021787,%EB%94%94%EC%95%84%EB%82%98,2079807577,PLACE_POI/-/car?c=15.00,0,0,0,dh" aria-label="지도에서 길찾기" target="_blank" rel="noopener"><span class="ci ci-map"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></span><span class="cl">네이버 지도</span></a>
     </div>
-  </div>
-  <div class="col">
-    <h3 style="margin:0;font-size:19px">오시는 길</h3>
+  <div class="rsv-way">
+    <p class="eyebrow">LOCATION</p>
+    <h3 class="rsv-h">오시는 길</h3>
     <div class="ph has-img" data-slot="map" data-shape="rect"><img src="images/d1b9bd3e1b1406f3d445f715c7c63b64.jpg" alt="지도 이미지"></div>
     <figure class="store">
       <div class="ph has-img" data-slot="store" data-shape="rect"><img src="images/7ddfedbd62b06a4d646c8b451dd7d163.jpg" alt="매장 외관 사진"></div>
       <figcaption><span class="store-tag">매장 외관</span><span data-k="storeCap" data-ml="">이 입구를 찾아오세요</span></figcaption>
     </figure>
-    <p style="margin:0;color:var(--sub)"><span data-k="address"><span class="pc-t">경기 남양주시 와부읍 경강로926번길 8-1 단독건물 (티맵:팔당디아나)</span><span class="mo-t">경기 남양주시 와부읍 경강로926번길 8-1 단독건물 (티맵:팔당디아나)</span></span><br><span data-k="hours"><span class="pc-t"> <br>월화수목일 <br>10:00 - 22:00 <br>라스트오더 21:00 <br> <br>금,토 <br>10:00 - 00:00 <br>라스트오더 23:00</span><span class="mo-t"> <br>월화수목일 <br>10:00 - 22:00 <br>라스트오더 21:00 <br> <br>금,토 <br>10:00 - 00:00 <br>라스트오더 23:00</span></span></p>
-    <a class="btn btn-light" data-href="map" href="https://map.naver.com/p/directions/-/14163866.857136857,4516856.394021787,%EB%94%94%EC%95%84%EB%82%98,2079807577,PLACE_POI/-/car?c=15.00,0,0,0,dh" style="align-self:flex-start" target="_blank" rel="noopener">지도 · 길찾기</a>
+    <div class="rsv-info">
+      <div class="ri"><span class="ri-l">주소</span><p><span data-k="address"><span class="pc-t">경기 남양주시 와부읍 경강로926번길 8-1 단독건물 (티맵:팔당디아나)</span><span class="mo-t">경기 남양주시 와부읍 경강로926번길 8-1 단독건물 (티맵:팔당디아나)</span></span></p></div>
+      <div class="ri"><span class="ri-l">영업시간</span><p class="ri-hours"><span data-k="hours"><span class="pc-t"> <br>월화수목일 <br>10:00 - 22:00 <br>라스트오더 21:00 <br> <br>금,토 <br>10:00 - 00:00 <br>라스트오더 23:00</span><span class="mo-t"> <br>월화수목일 <br>10:00 - 22:00 <br>라스트오더 21:00 <br> <br>금,토 <br>10:00 - 00:00 <br>라스트오더 23:00</span></span></p></div>
+    </div>
+    <a class="btn btn-main" data-href="map" href="https://map.naver.com/p/directions/-/14163866.857136857,4516856.394021787,%EB%94%94%EC%95%84%EB%82%98,2079807577,PLACE_POI/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener">지도 · 길찾기</a>
   </div>
 </div></section>
 
