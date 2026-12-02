@@ -316,6 +316,15 @@ nav a[aria-current="page"]{color:var(--accent);font-weight:700;box-shadow:inset 
 .cl{font-weight:700;font-size:15px;white-space:nowrap}
 .cn{font-size:12.5px;color:var(--mute);word-break:keep-all;line-height:1.4}
 @media (max-width:640px){.contact-icons{gap:8px}.cicon{padding:14px 2px 12px}.ci{width:46px;height:46px}.ci svg{width:22px;height:22px}.cl{font-size:min(13.5px,3.1vw);letter-spacing:-.02em}.cn{font-size:11.5px}}
+/* 오른쪽 고정 빠른 문의 (전화·카톡) */
+.qdock{position:fixed;right:20px;bottom:28px;z-index:40;display:flex;flex-direction:column;gap:10px}
+.qbtn{width:60px;height:60px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;box-shadow:0 8px 22px -6px rgba(43,38,33,.45);transition:transform .15s}
+.qbtn:hover{transform:translateY(-2px)}
+.qbtn svg{width:22px;height:22px}
+.qbtn span{font-size:10.5px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.q-tel{background:#2B2621;color:#fff}
+.q-kakao{background:#FEE500;color:#3A1D1D}
+@media (max-width:899px){.qdock{right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}.qbtn{width:54px;height:54px}}
 .lead-rule{width:48px;height:0;border:0;border-top:1px solid var(--gold);margin:22px auto}
 /* 메인 와이드 커버 (화면 가로 전체) */
 section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(100svh - 61px);min-height:420px;max-height:920px;overflow:hidden;background:var(--blush)}
@@ -574,6 +583,10 @@ section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(
 
 <footer><div class="wrap"><span data-k="footer" data-ml=""><span class="pc-t">상호 : 디아나핏제 diana pizze <br>대표자 : 윤혜빈 <br>등록번호 : 511-31-01857</span><span class="mo-t">상호 : 디아나핏제 diana pizze <br>대표자 : 윤혜빈 <br>등록번호 : 511-31-01857</span></span></div></footer>
 
+<div class="qdock" aria-label="빠른 문의">
+  <a class="qbtn q-tel" data-href="tel" href="tel:01049990083" aria-label="전화 문의"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"></path></svg><span>전화</span></a>
+  <a class="qbtn q-kakao" data-href="kakao" href="https://open.kakao.com/o/sKCj7DZi" target="_blank" rel="noopener" aria-label="카카오톡 채널로 문의"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.4 0 .8.1 1.2.1 5 0 9-3.1 9-7S17 4 12 4z"></path></svg><span>카톡</span></a>
+</div>
 <div class="fab">
   <a class="btn btn-main" href="#reserve">예약 문의</a>
 </div>
