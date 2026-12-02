@@ -289,6 +289,8 @@ nav a[aria-current="page"]{color:var(--accent);font-weight:700;box-shadow:inset 
 .cprice{flex:none;font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:20px;white-space:nowrap}
 .cprice small{font-family:'Noto Sans KR',sans-serif;font-weight:400;font-size:13px;color:var(--mute)}
 .cnote{margin:0;font-size:14px;color:var(--mute)}
+.cmenu{margin:0;font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:20px;color:var(--ink)}
+@media (max-width:640px){.cmenu{font-size:17px}}
 @media (max-width:640px){.copt{padding:14px 0;gap:10px}.cname{font-size:16px}.cprice{font-size:16px}}
 .dol-extra{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;margin-top:20px}
 .dol-extra:has(.evt-box[hidden]){grid-template-columns:minmax(0,1fr)}
@@ -445,8 +447,7 @@ section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(
 
 <div class="stats" data-page="home"><div class="in">
   <div class="stat"><span>대관료</span><strong class="hl">0원</strong></div>
-  <div class="stat"><span>수용 인원</span><strong><span data-p="minG">15</span>~<span data-p="maxG">100</span>명</strong></div>
-  <div class="stat"><span>코스</span><strong>1인 <span data-p="minPrice">55,000</span>원~</strong></div>
+  <div class="stat"><span>수용 인원</span><strong><span data-p="minG">10</span>~<span data-p="maxG">100</span>명</strong></div>
   <div class="stat"><span>돌상·스냅</span><strong>자유 선택</strong></div>
 </div></div>
 
@@ -460,21 +461,18 @@ section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(
 
 <section id="course" data-page="course" style="background:var(--surface)"><div class="wrap">
   <p class="eyebrow">COURSE</p>
-  <h2 data-k="courseTitle"><span class="pc-t">스테이크 코스</span><span class="mo-t">스테이크 코스</span></h2>
-  <p class="lead" data-k="courseLead" data-ml=""><span class="pc-t">스테이크는 1인 1접시, 피자와 샐러드는 5인당 각 2접시 제공되며 <br>모든 요리는 현장에서 바로 만들어 가장 맛있을 때 냅니다.</span><span class="mo-t">스테이크는 1인 1접시, <br>피자와 샐러드는 5인당 각 2접시 제공되며 <br>모든 요리는 현장에서 바로 만들어 가장 맛있을 때 냅니다.</span></p>
+  <h2 data-k="courseTitle">식사</h2>
   <div class="card course-card">
     <div class="ph has-img" data-slot="steak1" data-shape="rect"><img src="images/23d5fecde0a31ec37c4c5274f5f60f6c.jpg" alt="스테이크 코스" style="object-position:50% 50%;transform:scale(1);transform-origin:50% 50%"></div>
     <div class="body">
-      <span class="copt-label">메인 스테이크</span>
+      <span class="copt-label">식사 구성</span>
+      <p class="cmenu">스테이크 · 화덕피자 · 샐러드</p>
+      <p class="cnote">스테이크는 한우와 초이스 중 선택하실 수 있습니다.</p>
       <ul class="course-opts">
         <li class="copt"><span class="cname">한우 스테이크 <span class="badge">PREMIUM</span></span><span class="cprice"><span data-p="hanwoo">65,000</span>원 <small>/ 1인</small></span></li>
         <li class="copt"><span class="cname">초이스 스테이크</span><span class="cprice"><span data-p="choice">55,000</span>원 <small>/ 1인</small></span></li>
       </ul>
     </div>
-  </div>
-  <div class="note">
-    <div><strong>모든 코스에 함께 제공</strong><p>5명 기준 피자 2판 + 샐러드 2개 <br>(예: 20명이면 피자 8판, 샐러드 8개)</p></div>
-    <div><strong>별도 안내</strong><p>대관료 없음 · 주류와 음료는 별도 주문 <br>최소 <span data-p="minG">15</span>명 ~ 최대 <span data-p="maxG">100</span>명</p></div>
   </div>
 </div></section>
 
@@ -546,7 +544,7 @@ section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(
   <div class="est">
     <div class="form">
       <div>
-        <span class="lbl">인원 (<span data-p="minG">15</span>~<span data-p="maxG">100</span>명)</span>
+        <span class="lbl">인원 (<span data-p="minG">10</span>~<span data-p="maxG">100</span>명)</span>
         <div class="stepper">
           <button type="button" id="dec" aria-label="5명 줄이기">−</button>
           <strong id="guests">30명</strong>
@@ -622,7 +620,7 @@ section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(
   <div style="border-top:1px solid var(--line);margin-top:20px">
     <details class="faq" open=""><summary data-k="faqQ1">대관료가 정말 없나요?</summary><p data-k="faqA1" data-ml="">네, 대관료는 없습니다. <br>코스 인원 기준으로만 계산됩니다.</p></details>
     <details class="faq"><summary data-k="faqQ2">외부 돌상·스냅 업체를 불러도 되나요?</summary><p data-k="faqA2" data-ml="">가능합니다. <br>개인 준비나 원하시는 업체 모두 자유롭게 이용하실 수 있어요.</p></details>
-    <details class="faq"><summary data-k="faqQ3">최소·최대 인원은요?</summary><p data-k="faqA3" data-ml="">최소 15명부터 최대 100명까지 진행 가능합니다.</p></details>
+    <details class="faq"><summary data-k="faqQ3">최소·최대 인원은요?</summary><p data-k="faqA3" data-ml="">최소 10명부터 최대 100명까지 진행 가능합니다.</p></details>
     <details class="faq"><summary data-k="faqQ4">음료와 주류는 포함인가요?</summary><p data-k="faqA4" data-ml="">주류와 음료는 별도로 주문하시면 됩니다.</p></details>
     <details class="faq"><summary data-k="faqQ5">주차는 가능한가요?</summary><p data-k="parking" data-ml=""><span class="pc-t">매장 앞, 옆 공간에 주차가능하며 <br>매장을 왼쪽에끼고 내려가시면 주차공간이있습니다</span><span class="mo-t">매장 앞, 옆 공간에 주차가능하며 <br>매장을 왼쪽에끼고 내려가시면 주차공간이있습니다</span></p></details>
     <details class="faq"><summary data-k="faqQ6">예약금과 환불 규정은요?</summary><p data-k="deposit" data-ml=""><span class="pc-t">식대패키지와 돌상패키지의 예약금 및 환불 규정은 별개입니다 <br> <br>예약금 및 환불 규정 <br> <br>■ 식대패키지 예약금 안내 <br> <br>예약 확정을 위해 총 식대패키지의 **30%**를 예약금으로 받습니다. <br>예약금이 입금된 시점에 예약이 확정됩니다. <br>남은 금액(70%)은 행사 당일에 결제합니다. <br> <br>■ 고객 사정으로 취소할 때 (예약금 기준) <br> <br>취소 시점 (행사일 기준)	환불 금액 <br>행사 8일 전까지	예약금 전액 환불 <br>행사 7일 전 ~ 4일 전	예약금의 70% 환불 <br>행사 3일 전 ~ 1일 전	예약금의 50% 환불 <br>행사 당일 취소 및 노쇼	환불 불가 <br> <br>※ 예시: 총 100만 원 → 예약금 30만 원 <br> <br>7일 전 취소: 21만 원 환불 <br>3일 전 취소: 15만 원 환불 <br> <br>* 초이스 스테이크 패키지는 <br>행사 8일 전까지 예약금 전액 환불 <br>행사 7일 전부터 예약금 전액 환불 불가</span><span class="mo-t">식대패키지와 돌상패키지의 예약금 및 환불 규정은 별개입니다 <br> <br>예약금 및 환불 규정 <br> <br>■ 식대패키지 예약금 안내 <br> <br>예약 확정을 위해 총 식대패키지의 **30%**를 예약금으로 받습니다. <br>예약금이 입금된 시점에 예약이 확정됩니다. <br>남은 금액(70%)은 행사 당일에 결제합니다. <br> <br>■ 고객 사정으로 취소할 때 (예약금 기준) <br> <br>취소 시점 (행사일 기준)	환불 금액 <br>행사 8일 전까지	예약금 전액 환불 <br>행사 7일 전 ~ 4일 전	예약금의 70% 환불 <br>행사 3일 전 ~ 1일 전	예약금의 50% 환불 <br>행사 당일 취소 및 노쇼	환불 불가 <br> <br>※ 예시: 총 100만 원 → 예약금 30만 원 <br> <br>7일 전 취소: 21만 원 환불 <br>3일 전 취소: 15만 원 환불 <br> <br>* 초이스 스테이크 패키지는 <br>행사 8일 전까지 예약금 전액 환불 <br>행사 7일 전부터 예약금 전액 환불 불가</span></p></details>
@@ -661,7 +659,7 @@ section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(
   <a class="btn btn-main" href="#reserve">예약 문의</a>
 </div>
 
-<script id="cfg" type="application/json">{"hanwoo":65000,"choice":55000,"fresh":1500000,"freshWe":1600000,"fake":800000,"snap":350000,"mc":200000,"disc":10,"min":15,"max":100}</script>
+<script id="cfg" type="application/json">{"hanwoo":65000,"choice":55000,"fresh":1500000,"freshWe":1600000,"fake":800000,"snap":350000,"mc":200000,"disc":10,"min":10,"max":100}</script>
 <script>
 (function(){
   var c={hanwoo:65000,choice:55000,fresh:1500000,freshWe:1600000,fake:800000,snap:350000,mc:200000,disc:10,min:15,max:100};
