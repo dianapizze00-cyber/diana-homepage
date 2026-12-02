@@ -314,6 +314,26 @@ nav a[aria-current="page"]{color:var(--accent);font-weight:700;box-shadow:inset 
 .cn{font-size:12.5px;color:var(--mute);word-break:keep-all;line-height:1.4}
 @media (max-width:640px){.contact-icons{gap:8px}.cicon{padding:14px 2px 12px}.ci{width:46px;height:46px}.ci svg{width:22px;height:22px}.cl{font-size:min(13.5px,3.1vw);letter-spacing:-.02em}.cn{font-size:11.5px}}
 .lead-rule{width:48px;height:0;border:0;border-top:1px solid var(--gold);margin:22px auto}
+/* 메인 와이드 커버 (화면 가로 전체) */
+section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(100svh - 61px);min-height:420px;max-height:920px;overflow:hidden;background:var(--blush)}
+.cover-track{position:absolute;inset:0}
+.cover-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.2s ease}
+.cover-slide.on{opacity:1}
+.cover-slide img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);transition:transform 6s ease-out}
+.cover-slide.on img{transform:scale(1)}
+.cover-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--mute);font-size:15px}
+.cover-shade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(20,16,12,.55),rgba(20,16,12,0));pointer-events:none}
+.cover-txt{position:absolute;left:0;right:0;bottom:clamp(56px,10vh,110px);text-align:center;color:#fff;padding:0 20px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.cover-sub{margin:0 0 10px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(16px,2vw,22px);letter-spacing:.12em}
+.cover-title{margin:0;font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:clamp(28px,5vw,56px);line-height:1.3;letter-spacing:-.01em}
+.cover-dots{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:4px}
+.cover-dots button{width:28px;height:28px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cover-dots button::after{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);transition:background .2s,transform .2s}
+.cover-dots button[aria-current="true"]::after{background:#fff;transform:scale(1.25)}
+.cover.empty:not(.show-empty){display:none!important}
+.cover.empty .cover-shade,.cover.empty .cover-dots{display:none}
+.cover.empty .cover-txt{color:var(--ink);text-shadow:none}
+@media (max-width:640px){section.cover{height:72vh;height:72svh;min-height:360px}.cover-txt{bottom:58px}}
 .gal{margin-top:28px}
 .gal-card{margin:0}
 .feature .gal-card{margin:10px 10px 0}
@@ -394,6 +414,13 @@ nav a[aria-current="page"]{color:var(--accent);font-weight:700;box-shadow:inset 
     </nav>
   </div>
 </header>
+
+<section class="cover" data-page="home" data-cover aria-roledescription="carousel" aria-label="디아나 메인 사진">
+  <div class="cover-track"><div class="cover-empty">[메인 와이드 사진] 여러 장 넣으면 자동으로 넘어가요</div></div>
+  <div class="cover-shade" aria-hidden="true"></div>
+  <div class="cover-txt"><p class="cover-sub" data-k="coverSub">DIANA · Nature Dining</p><p class="cover-title" data-k="coverTitle" data-ml>돌잔치 · 스몰파티</p></div>
+  <div class="cover-dots" role="group" aria-label="사진 선택"></div>
+</section>
 
 <div class="hero" data-page="home">
   <svg class="sprig left" viewBox="0 0 120 260" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M60 255 C58 200 62 140 60 10"></path><path d="M60 220 C40 212 28 200 24 186 C40 188 54 198 60 214"></path><path d="M60 196 C80 188 92 176 96 162 C80 164 66 174 60 190"></path><path d="M60 170 C40 162 30 150 26 136 C42 138 54 148 60 164"></path><path d="M60 146 C80 138 90 126 94 112 C78 114 66 124 60 140"></path><path d="M60 120 C42 112 32 100 30 86 C44 88 56 98 60 114"></path><path d="M60 96 C78 88 88 76 90 62 C76 64 64 74 60 90"></path><path d="M60 70 C46 62 38 52 38 40 C50 42 58 52 60 64"></path><path d="M60 46 C72 40 78 30 78 20 C68 22 62 30 60 40"></path></svg><svg class="sprig right" viewBox="0 0 120 260" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M60 255 C58 200 62 140 60 10"></path><path d="M60 220 C40 212 28 200 24 186 C40 188 54 198 60 214"></path><path d="M60 196 C80 188 92 176 96 162 C80 164 66 174 60 190"></path><path d="M60 170 C40 162 30 150 26 136 C42 138 54 148 60 164"></path><path d="M60 146 C80 138 90 126 94 112 C78 114 66 124 60 140"></path><path d="M60 120 C42 112 32 100 30 86 C44 88 56 98 60 114"></path><path d="M60 96 C78 88 88 76 90 62 C76 64 64 74 60 90"></path><path d="M60 70 C46 62 38 52 38 40 C50 42 58 52 60 64"></path><path d="M60 46 C72 40 78 30 78 20 C68 22 62 30 60 40"></path></svg>
@@ -730,4 +757,18 @@ nav a[aria-current="page"]{color:var(--accent);font-weight:700;box-shadow:inset 
 </script>
 
 
+<script>
+(function(){
+  var c=document.querySelector('[data-cover]');if(!c)return;
+  var txt=c.querySelectorAll('.cover-txt [data-k]');for(var i=0;i<txt.length;i++){if(!txt[i].textContent.trim())txt[i].hidden=true;}
+  var sl=c.querySelectorAll('.cover-slide'),n=sl.length,dots=c.querySelector('.cover-dots'),cur=0,timer=null,ds=[];
+  if(!n){c.classList.add('empty');return;}
+  function go(i){cur=(i+n)%n;for(var k=0;k<n;k++){sl[k].classList.toggle('on',k===cur);if(ds[k])ds[k].setAttribute('aria-current',k===cur?'true':'false');}}
+  function play(){clearInterval(timer);if(n>1)timer=setInterval(function(){if(!c.hidden&&!document.hidden)go(cur+1);},5000);}
+  if(n>1){for(var k=0;k<n;k++)(function(k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(k+1)+'번째 사진 보기');b.onclick=function(){go(k);play();};dots.appendChild(b);ds.push(b);})(k);}
+  var sx=null;c.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  c.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(cur+(dx<0?1:-1));play();}sx=null;},{passive:true});
+  go(0);play();
+})();
+</script>
 </body></html>
