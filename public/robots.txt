@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://diana-homepage.dianapizze00.workers.dev/sitemap.xml
+Sitemap: https://xn--910b18fexfxqj7ldd71aufa.com/sitemap.xml
