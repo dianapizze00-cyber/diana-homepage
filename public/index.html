@@ -732,13 +732,22 @@ section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(
 </script>
 <script>
 (function(){
-  /* 영상 칸 2개 번갈아 재생: data-alt가 있으면 끝날 때마다 다음 영상으로 */
+  /* 영상 칸 2개 번갈아 재생: 영상 두 개를 겹쳐두고 끝나면 부드럽게 전환 (빈 화면 없음) */
   var vs=document.querySelectorAll('video[data-alt]');
-  for(var i=0;i<vs.length;i++)(function(v){
-    var list=[v.getAttribute('src'),v.getAttribute('data-alt')],k=0;
-    v.loop=false;v.removeAttribute('loop');
-    var pre=document.createElement('link');pre.rel='preload';pre.as='video';pre.href=list[1];document.head.appendChild(pre);
-    v.addEventListener('ended',function(){k=(k+1)%2;v.src=list[k];v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});});
+  for(var i=0;i<vs.length;i++)(function(a){
+    a.loop=false;a.removeAttribute('loop');
+    var b=a.cloneNode(false);b.removeAttribute('data-alt');b.removeAttribute('autoplay');
+    b.setAttribute('src',a.getAttribute('data-alt'));b.muted=true;b.preload='auto';
+    var T='opacity .6s ease';a.style.transition=T;b.style.transition=T;a.style.opacity='1';b.style.opacity='0';
+    a.parentNode.appendChild(b);try{b.load();}catch(e){}
+    function swap(from,to){
+      to.muted=true;try{to.currentTime=0;}catch(e){}
+      var shown=false;function show(){if(shown)return;shown=true;to.style.opacity='1';from.style.opacity='0';}
+      to.addEventListener('playing',show,{once:true});setTimeout(show,400);
+      var p=to.play();if(p&&p.catch)p.catch(function(){show();});
+    }
+    a.addEventListener('ended',function(){swap(a,b);});
+    b.addEventListener('ended',function(){swap(b,a);});
   })(vs[i]);
 })();
 </script>
