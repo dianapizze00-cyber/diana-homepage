@@ -363,6 +363,9 @@ footer{text-align:center;line-height:1.8;padding-top:36px}
 .sns-btn b{font-size:16px}
 .sns-btn small{font-size:12.5px;color:var(--sub)}
 @media (max-width:640px){.sns-links{flex-direction:column;align-items:stretch;gap:10px}.sns-btn{min-width:0}}
+.vd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:860px;margin:36px auto 0}
+.vd-grid .ph{aspect-ratio:4/5;height:auto!important;border-radius:6px;overflow:hidden}
+@media (max-width:640px){.vd-grid{gap:8px;margin-top:26px}}
 .lead-rule{width:48px;height:0;border:0;border-top:1px solid var(--gold);margin:22px auto}
 /* 메인 와이드 커버 (화면 가로 전체) */
 section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(100svh - 61px);min-height:420px;max-height:920px;overflow:hidden;background:var(--blush)}
@@ -575,6 +578,13 @@ section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(
 <section data-page="home" style="background:var(--surface);margin-top:72px"><div class="wrap">
   <p class="eyebrow eb-lg">REVIEW</p>
   <h2 data-k="reviewTitle">첫 생일의 순간들</h2>
+  <p class="lead" data-k="momentLead" data-ml="">똑같은 연회장, 미리 차려둔 음식이 아닌 하루.<br>디아나에서는 공간과 음식 모두가 특별한 순간이 됩니다.</p>
+  <div class="vd-grid">
+    <div class="ph" data-slot="vd1" data-shape="rect">[영상 1]</div>
+    <div class="ph" data-slot="vd2" data-shape="rect">[영상 2]</div>
+    <div class="ph" data-slot="vd3" data-shape="rect">[영상 3]</div>
+    <div class="ph" data-slot="vd4" data-shape="rect">[영상 4]</div>
+  </div>
 </div></section>
 
 <section id="faq" data-page="faq"><div class="wrap" style="max-width:820px">
@@ -710,4 +720,14 @@ section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(
 </script>
 
 
+<script>
+(function(){
+  /* 첫 생일의 순간들: 실제 사이트에서는 비어 있는 영상 칸 숨김 */
+  if(/^(about|blob|data):/.test(location.protocol))return;
+  var g=document.querySelector('.vd-grid');if(!g)return;
+  var ps=g.querySelectorAll('.ph'),n=0;
+  for(var i=0;i<ps.length;i++){if(ps[i].classList.contains('has-img'))n++;else ps[i].style.display='none';}
+  if(!n)g.style.display='none';
+})();
+</script>
 </body></html>
