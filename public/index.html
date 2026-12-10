@@ -376,6 +376,10 @@ footer{text-align:center;line-height:1.8;padding-top:36px}
 .food-boxes .ph{position:relative;overflow:hidden;aspect-ratio:1/1;height:auto!important;border-radius:6px;border:0}
 .food-boxes .ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.1s ease}
 .food-boxes .ph>img.arch-off{opacity:0}
+.food-line{text-align:center;margin:6px auto 30px;max-width:640px}
+.food-line .fl-rule{display:block;width:1px;height:28px;margin:0 auto 16px;background:var(--accent);opacity:.6}
+.food-line p{margin:0;font-family:'Nanum Myeongjo',serif;font-size:clamp(16px,2vw,20px);line-height:1.85;letter-spacing:-.01em;color:var(--ink)}
+@media (max-width:640px){.food-line{margin:0 auto 24px}.food-line p{font-size:15px}.food-line p br{display:inline!important}}
 .lead-rule{width:48px;height:0;border:0;border-top:1px solid var(--gold);margin:22px auto}
 /* 메인 와이드 커버 (화면 가로 전체) */
 section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(100svh - 61px);min-height:420px;max-height:920px;overflow:hidden;background:var(--blush)}
@@ -538,6 +542,7 @@ section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(
     <div class="ph has-img"><img src="images/food_f02.jpg" alt="디아나 요리" style="object-position:50% 45%"></div>
     <div class="ph has-img"><img src="images/food_f04.jpg" alt="디아나 요리" style="object-position:50% 80%"></div>
   </div>
+  <div class="food-line"><span class="fl-rule" aria-hidden="true"></span><p data-k="foodLine" data-ml="">화덕의 온기와 창밖의 계절이 함께 차려지는 테이블.<br>오직 디아나에서만 경험할 수 있는 한 접시.</p></div>
   <div class="card course-card">
     <div class="ph has-img" data-slot="steak1" data-shape="rect"><img src="images/23d5fecde0a31ec37c4c5274f5f60f6c.jpg" alt="스테이크 코스" style="object-position:50% 50%;transform:scale(1);transform-origin:50% 50%"></div>
     <div class="body">
