@@ -501,10 +501,10 @@ section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(
     <div class="btns">
       <a class="btn btn-main" href="#reserve">예약 문의하기</a>
     </div>
-    <div class="arches">
+    <div class="arches" data-more1="images/arch_0766.jpg~88|images/arch_0765.jpg~50|images/arch_0654.jpg~50" data-more2="images/arch_0768.jpg~70|images/arch_0648.jpg~72|images/arch_1136.jpg~66" data-more3="images/arch_1133.jpg~50|images/arch_1135.jpg~42">
       <div class="ph arch side has-img" data-slot="side1" data-shape="arch"><img src="images/0acb05a725474ce5452a6a280a721448.jpg" alt="메인 왼쪽 아치" style="object-position:100% 50%;transform:scale(1);transform-origin:100% 50%"></div>
-      <div class="ph arch main" data-slot="hero" data-shape="arch"></div>
-      <div class="ph arch side" data-slot="side2" data-shape="arch"></div>
+      <div class="ph arch main has-img" data-slot="hero" data-shape="arch"><img src="images/arch_8053.jpg" alt="대표 사진" style="object-position:50% 50%;transform:scale(1);transform-origin:50% 50%"></div>
+      <div class="ph arch side has-img" data-slot="side2" data-shape="arch"><img src="images/arch_1161.jpg" alt="메인 오른쪽 아치" style="object-position:50% 50%;transform:scale(1);transform-origin:50% 50%"></div>
     </div>
   </div>
 </div>
@@ -766,7 +766,7 @@ section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(
   for(var i=0;i<ph.length;i++){
     var first=ph[i].querySelector('img'),list=first?[first]:[];
     var more=(box.getAttribute('data-more'+(i+1))||'').split('|').filter(Boolean);
-    for(var j=0;j<more.length;j++){var im=document.createElement('img');im.src=more[j];im.alt=first?first.alt:'';im.className='arch-off';im.loading='lazy';ph[i].appendChild(im);list.push(im);}
+    for(var j=0;j<more.length;j++){var im=document.createElement('img'),pp=more[j].split('~');im.src=pp[0];if(pp[1])im.style.objectPosition=pp[1]+'% 50%';im.alt=first?first.alt:'';im.className='arch-off';im.loading='lazy';ph[i].appendChild(im);list.push(im);}
     sets.push(list);if(list.length>max)max=list.length;
   }
   if(max<2)return;
