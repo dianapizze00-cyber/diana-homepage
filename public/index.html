@@ -371,6 +371,11 @@ footer{text-align:center;line-height:1.8;padding-top:36px}
 .arches .ph.arch{display:block!important;flex:none!important;width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:.72!important;overflow:hidden;position:relative}
 .arches .ph.arch>img{transition:opacity 1.1s ease}
 .arches .ph.arch>img.arch-off{opacity:0}
+/* 식사: 음식 사진 네모칸 3개 (동시에 자동 넘김) */
+.food-boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,20px);margin:8px 0 28px}
+.food-boxes .ph{position:relative;overflow:hidden;aspect-ratio:1/1;height:auto!important;border-radius:6px;border:0}
+.food-boxes .ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.1s ease}
+.food-boxes .ph>img.arch-off{opacity:0}
 .lead-rule{width:48px;height:0;border:0;border-top:1px solid var(--gold);margin:22px auto}
 /* 메인 와이드 커버 (화면 가로 전체) */
 section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(100svh - 61px);min-height:420px;max-height:920px;overflow:hidden;background:var(--blush)}
@@ -528,6 +533,11 @@ section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(
 <section id="course" data-page="course" style="background:var(--surface)"><div class="wrap">
   <p class="eyebrow">COURSE</p>
   <h2 data-k="courseTitle">식사</h2>
+  <div class="food-boxes" data-more1="images/food_f06.jpg~50,80|images/food_f09.jpg~50,80|images/food_f12.jpg~50,80|images/food_f05.jpg~50,50" data-more2="images/food_f07.jpg~50,80|images/food_f10.jpg~50,80|images/food_f13.jpg~50,80" data-more3="images/food_f08.jpg~50,80|images/food_f11.jpg~50,80|images/food_f03.jpg~50,80">
+    <div class="ph has-img"><img src="images/food_f01.jpg" alt="디아나 요리" style="object-position:50% 80%"></div>
+    <div class="ph has-img"><img src="images/food_f02.jpg" alt="디아나 요리" style="object-position:50% 45%"></div>
+    <div class="ph has-img"><img src="images/food_f04.jpg" alt="디아나 요리" style="object-position:50% 80%"></div>
+  </div>
   <div class="card course-card">
     <div class="ph has-img" data-slot="steak1" data-shape="rect"><img src="images/23d5fecde0a31ec37c4c5274f5f60f6c.jpg" alt="스테이크 코스" style="object-position:50% 50%;transform:scale(1);transform-origin:50% 50%"></div>
     <div class="body">
@@ -776,6 +786,23 @@ section.cover{position:relative;padding:0;height:calc(100vh - 61px);height:calc(
     k++;
     for(var s=0;s<sets.length;s++){var L=sets[s];if(L.length<2)continue;for(var t=0;t<L.length;t++)L[t].classList.toggle('arch-off',t!==k%L.length);}
   },4000);
+})();
+</script>
+<script>
+(function(){
+  /* 식사 음식 사진 3칸 - 동시에 같은 타이밍으로 넘어감 (data-more1~3, url~x,y) */
+  var box=document.querySelector('.food-boxes');if(!box)return;
+  var ph=box.querySelectorAll('.ph'),sets=[],max=1;
+  for(var i=0;i<ph.length;i++){
+    var first=ph[i].querySelector('img'),list=first?[first]:[];
+    var more=(box.getAttribute('data-more'+(i+1))||'').split('|').filter(Boolean);
+    for(var j=0;j<more.length;j++){var im=document.createElement('img'),pp=more[j].split('~');im.src=pp[0];im.alt='디아나 요리';im.className='arch-off';im.loading='lazy';if(pp[1]){var xy=pp[1].split(',');im.style.objectPosition=xy[0]+'% '+(xy[1]||50)+'%';}ph[i].appendChild(im);list.push(im);}
+    sets.push(list);if(list.length>max)max=list.length;
+  }
+  if(max<2)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var k=0;
+  setInterval(function(){k++;for(var s=0;s<sets.length;s++){var L=sets[s];if(L.length<2)continue;for(var t=0;t<L.length;t++)L[t].classList.toggle('arch-off',t!==k%L.length);}},4000);
 })();
 </script>
 </body></html>
